@@ -1,0 +1,77 @@
+<!-- CIT2011-GROUP PROJECT
+TEAM 2
+Team Members
+Ludlow Thompson,IDNo.1906830, Tutorial Time:Mon@6pmto8pm
+Nagdea Hyde,IDNo.2302824, Tutorial Time:Mon@6pmto8pm
+Kristoff Williams,IDNo.2205755, Tutorial Time:Mon@6pmto8pm
+Joseph Rochester,IDNo.2206465, Tutorial Time:Mon@6pmto8pm
+-->
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Administrator Login | Alpha Primary School Portal</title>
+         <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+         <link rel="icon" type="image/webp" href="Assets_AlphaPrimary_26SouthCampRoad_Kingston/officedatabase_103574.webp">
+
+        <!-- css link-->
+        <link href="css.alpha/Style_AlphaPrimary_26SouthCampRoad_Kingston.css" rel="stylesheet" type="text/css">
+        <script src="js.alpha/Authentication_Common.js" defer></script>
+        <script src="js.alpha/Authentication_Admin.js" defer></script>
+    </head>
+    <body>
+
+         <header class="Topbar" id="div1"><h1>Alpha Primary School Database</h1></header>
+
+        <!-- Navigation-->
+
+    <nav class="NavBar"> 
+    <a href="Index_AlphaPrimary_26SouthCampRoad_Kingston.html">Home</a>
+    <a href="About_AlphaPrimary_26SouthCampRoad_Kingston.html">About Us</a>
+    <a href="Contact_AlphaPrimary_26SouthCampRoad_Kingston.html">Contact Us</a>
+   <div class="dropdown">
+        <button class="dropbtn">Login
+            <i class="fa fa-caret-down"></i>
+            </button>
+            <div class="dropdown-content">
+                <a href="ADMIN_AlphaPrimary_26SouthCampRoad_Kingston.html">Administrator</a>
+                 <a href="TEACHER_AlphaPrimary_26SouthCampRoad_Kingston.html">Teacher</a>
+            </div>
+    </div>
+    </nav>
+<main>
+
+<br>
+        <h1 class="Admin"> ADMINISTRATOR LOGIN</h1>
+
+        <br>
+
+
+        <div class="messagefor" id="loginwrap">
+<form id="loginform" action="#" method="post">
+    <label for="Username">UserName:</label>
+    <input type="text" id="Username" name="username" size="50" required placeholder="Enter Username" autocomplete="username">
+    <br><br>
+    <label for="Email">Email: </label>
+    <input type="email" id="Email" name="email" size="50" required placeholder="Enter email" autocomplete="email">
+    <br><br>
+    <label for="Password">Password:</label>
+    <input type="password" id="Password" name="password" size="50" required minlength="8" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&amp;*]).{8,}"
+    title="At least 8 characters, include uppercase, lowercase, a number and a special character" autocomplete="current-password">
+    <br><br>
+    <input class="login-btn" type="submit" value="LOGIN">
+    <p id="loginError" role="alert"></p>
+</form>
+</div>
+
+        <br>
+        <br>
+ 
+        
+<br>
+</br>
+</main>
+<footer><p>&copy;2026 Alpha Primary School. All rights reserved.</p></footer>
+</body>
+</html>

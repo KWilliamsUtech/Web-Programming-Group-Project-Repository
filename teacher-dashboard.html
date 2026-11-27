@@ -1,0 +1,226 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Dashboard | Alpha Primary School</title>
+<link rel="stylesheet" href="css.alpha/teacher.css">
+</head>
+<body>
+
+<!--
+CIT2011 Group Assignment
+School: Alpha Primary School
+Address: 26 South Camp Road, Kingston 4, Jamaica
+Group Members:Nadgea Hyde 2303834
+-->
+
+<div class="dashboard-layout">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+        <div class="school-logo">
+            <div class="logo-icon">A</div>
+            <div>
+                <h2>Alpha Primary</h2>
+                <p>School Portal</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+           <a href="#dashboard" class="nav-link active">▦ Dashboard</a>
+            <a href="#classes" class="nav-link">▤ Classes</a>
+            <a href="#students" class="nav-link">♙ Students</a>
+            <a href="#grades" class="nav-link">▥ Grades</a>
+            <a href="#reports" class="nav-link">▧ Reports</a>
+            <a href="#settings" class="nav-link">⚙ Settings</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>Teacher Portal</p>
+            <small>Academic Year 2026</small>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+    <section id="dashboard">
+
+        <header class="topbar">
+            <div>
+                <h1>Teacher Dashboard</h1>
+                <p>Welcome back! Here's your academic overview.</p>
+            </div>
+            <div class="topbar-actions">
+                <span class="notification">♧</span>
+                <div class="teacher-profile">
+                    <div class="profile-avatar">T</div>
+                    <span>Teacher</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- WELCOME BANNER -->
+        <section class="welcome-banner">
+            <div>
+                <p class="banner-label">ALPHA PRIMARY SCHOOL</p>
+                <h2>Good day, Teacher!</h2>
+                <p>Manage your classes, student grades and academic reports.</p>
+            </div>
+            <div class="banner-decoration">A</div>
+        </section>
+
+        <!-- SUMMARY CARDS -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">♙</div>
+                <div>
+                    <p>Total Students</p>
+                    <h2 id="totalStudents">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">▤</div>
+                <div>
+                    <p>Total Classes</p>
+                    <h2 id="totalClasses">6</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">▥</div>
+                <div>
+                    <p>Subjects</p>
+                    <h2>6</h2>
+                </div>
+            </div>
+        </section>
+
+        <div class="dashboard-grid">
+
+            <!-- MAIN COLUMN -->
+            <div class="primary-column">
+
+                <section class="dashboard-card" id="classes">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Class Management</h2>
+                            <p>Select a class and subject to begin.</p>
+                        </div>
+                        <span class="section-icon">▤</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="classSelect">Select Class</label>
+                        <select id="classSelect">
+                            <option value="">Choose a class</option>
+                            <option value="Grade 4">Grade 4</option>
+                            <option value="Grade 5">Grade 5</option>
+                            <option value="Grade 6">Grade 6</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subjectSelect">Select Subject</label>
+                        <select id="subjectSelect" disabled>
+                            <option value="">Choose a subject</option>
+                        </select>
+                    </div>
+
+                    <button type="button" id="loadStudentsBtn" disabled>Load Students</button>
+                </section>
+
+                <section class="dashboard-card" id="students">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Student Grade Entry</h2>
+                            <p>Enter and manage student assessment scores.</p>
+                        </div>
+                        <span class="section-icon">✎</span>
+                    </div>
+
+                    <div id="gradeEntryArea">
+                        <p>Select a class and subject to display the student grade table.</p>
+                    </div>
+
+                    <button type="button" id="saveGradesBtn" disabled>Save Grades</button>
+                </section>
+
+            </div>
+
+            <!-- RIGHT COLUMN -->
+            <aside class="secondary-column">
+
+                <section class="dashboard-card activity-card">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Academic Activity</h2>
+                            <p>Teacher workspace</p>
+                        </div>
+                        <span class="section-icon">◷</span>
+                    </div>
+
+                    <div class="activity-item">
+                        <span class="activity-dot blue-dot"></span>
+                        <div>
+                            <strong>Grade Management</strong>
+                            <p>Enter student assessment scores</p>
+                        </div>
+                    </div>
+
+                    <div class="activity-item">
+                        <span class="activity-dot pink-dot"></span>
+                        <div>
+                            <strong>Class Management</strong>
+                            <p>Choose available classes and subjects</p>
+                        </div>
+                    </div>
+
+                    <div class="activity-item">
+                        <span class="activity-dot green-dot"></span>
+                        <div>
+                            <strong>Report Generation</strong>
+                            <p>Prepare individual student reports</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="dashboard-card" id="reports">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Report Card Generator</h2>
+                            <p>Generate an individual student report.</p>
+                        </div>
+                        <span class="section-icon">▧</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentSelect">Select Student</label>
+                        <select id="studentSelect" disabled>
+                            <option value="">Choose a student</option>
+                        </select>
+                    </div>
+
+                    <button type="button" id="generateReportBtn" disabled>Generate Report</button>
+
+                    <div id="reportCardArea">
+                        <p>Your student's report will appear here.</p>
+                    </div>
+                </section>
+
+            </aside>
+        </div>
+
+        <footer class="dashboard-footer">
+            <p>&copy; 2026 Alpha Primary School. All rights reserved.</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="teacher.js"></script>
+</body>
+</html>

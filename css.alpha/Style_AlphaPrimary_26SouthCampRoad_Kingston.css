@@ -1,0 +1,426 @@
+/* CIT2011-GROUP PROJECT
+TEAM 2 - Alpha Primary School, 26 South Camp Road, Kingston
+Team Members
+Ludlow Thompson,IDNo.1906830, Tutorial Time:Mon@6pmto8pm
+Nagdea Hyde,IDNo.2302824, Tutorial Time:Mon@6pmto8pm
+Kristoff Williams,IDNo.2205755, Tutorial Time:Mon@6pmto8pm
+Joseph Rochester,IDNo.2206465, Tutorial Time:Mon@6pmto8pm
+*/
+/* css for navigation*/
+
+
+.NavBar{
+            justify-content: center;
+            display: flex;         /* Lays links out in a row */
+            gap: 100px;             /* Adds spacing between links*/
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: bold;
+            overflow: hidden;
+            text-align: center;
+            background-color: #0C8EC2;
+        }
+        
+
+        .NavBar a {
+            /*text-align: center;
+
+            display: block;
+            color: white;
+            padding: 14px 20px;
+            text-decoration: underline; /* Removes underline */
+            float:left;
+            font-size: 25px;
+            color:white;
+            text-align: center;
+            padding:14px 16px;
+            text-decoration: none;
+        }
+        /* CSS For "Login" dropdown button Index page*/
+       .dropdown{
+        float: left;
+        overflow: hidden;
+        padding: 0;
+        margin:0;
+        cursor: pointer;
+          
+        }
+          
+        .dropbtn{
+            font-family: 'Times New Roman', Times, serif;
+            border:none;
+            font-size: 25px;
+            font-weight: bold;
+            outline: none;
+            color: white;
+            padding: 14px 16px;
+            background-color: #0C8EC2;
+            display: block;
+            cursor: pointer;
+
+            
+           
+        }
+        .NavBar a:hover, .dropdown:hover .dropbtn{
+            background-color:  rgb(22, 82, 117);
+        }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: rgb(22, 82, 117);
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+        .dropdown-content a{
+            float: none;
+            color: white;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+        }
+        
+        .dropdown-content a:hover {
+            background-color: #7087a3;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display:block;
+            
+        }
+
+        /* CSS For INDEX PAGE*/
+
+    .EMM{
+        display: flex;
+        background-color: aliceblue;
+    }
+    .MOTTO{
+        display: block;
+        text-decoration: none;
+       justify-content: center;
+        text-shadow:15px 15px 25px rgb(51, 68, 81);
+        color:black;
+        font-family:Georgia, 'Times New Roman', Times, serif;
+        font-size: 75px;
+        padding: 100px 24px;
+        width: fit-content;
+        font-style: italic;
+        font-weight:bold;  
+    }
+    .P1{
+        display: block;
+    }
+    .Firsth2 {
+        text-align: center;
+        background-color: #0C8EC2;
+        color:white;
+        font-family: Georgia, 'Times New Roman', Times, serif;
+        text-transform: uppercase;    
+    }
+.Firstpara{
+    text-align: left;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: large;
+    font-weight: 100;
+}
+.must{
+    font-style: italic;
+    font-weight: bold;
+}
+
+.MISSION{
+    text-align: center;
+     background-color: #0C8EC2;
+     color: white;
+     font-family: Georgia, 'Times New Roman', Times, serif;
+}
+.Statement{
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-weight: 100;
+    display: flex;
+    flex-direction:column ;
+}
+
+.CList{
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-weight: 100;
+    display: flex;
+    flex-direction:column;
+    margin: 15px;
+    padding: 15px;
+    align-items: left;
+}
+.register{
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    text-decoration: underline;
+    font-size: 30px;
+    padding-left: 30px;
+    text-align: left;
+    text-transform: capitalize;
+}
+.p3{
+    font-weight: 100;
+    font-style: italic;
+    font-size: large;
+}
+
+           /*css for all body*/
+        body 
+        {
+
+            background-color: aliceblue;
+        }
+        .h1{
+            text-align: center;
+        background-color: #0C8EC2;
+        color:white;
+        font-family: Georgia, 'Times New Roman', Times, serif;
+        text-transform: uppercase
+        }
+
+        /*css for all h2*/
+       h2 {
+        text-align: center;
+        background-color: #0C8EC2;
+        color:white;
+        font-family: Georgia, 'Times New Roman', Times, serif;
+        text-transform: uppercase;
+        font-weight: 100;
+        }
+
+        /*css for all h4 THE BOTTOM OF THE INDEX PAGE*/
+        h4
+        {
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            font-size: large;
+            font-style: italic;
+            margin: 15px;
+            padding: 15px;
+        }
+        
+        /*css for all p*/
+        p{
+            font-family:Georgia, 'Times New Roman', Times, serif;
+            margin: 15px;
+            padding: 15px;
+            line-height: 1.5;
+            text-align: left;
+          }
+
+        /* CSS FOR TABLE IN ABOUT PAGE*/
+        .Table{
+            margin-left: auto;
+            margin-right: auto;
+        }
+         table, tr{
+            border: 1px solid lightblue;
+            font-size: 25px;
+          }
+    .Heading{
+        background-color: #0C8EC2;
+        color: white;
+        border:none;
+    }
+    .tr2{
+        background-color:  #0C8EC2;
+        color: white;
+    }
+    .tr4{
+        background-color:  #0C8EC2;
+        color: white;
+    }
+    .tr6{
+        background-color:  #0C8EC2;
+        color: white;
+    }
+    .tr8{
+        background-color:  #0C8EC2;
+        color: white;
+    }
+    .tr10{
+        background-color:  #0C8EC2;
+        color: white;
+    }
+
+.jessie
+
+{
+    float:right;
+    margin-left: 5%;
+    padding-right: 2%;
+
+}
+
+.Admin, .Teacher, .Topbar{
+     text-align: center;
+        background-color: #0C8EC2;
+        color:white;
+        font-family: Georgia, 'Times New Roman', Times, serif;
+        text-transform: uppercase;
+}
+
+.Admin
+{
+    text-shadow: 2px 4px 4px #0b0b0b;
+    background-color: rgba(22, 82, 117, 0.8) ;
+}
+
+      /*css for form on index page*AUGMENT THIS FOR THE FORMS*/
+   div.messageform
+   {
+    display: block;
+      font-family:Georgia, 'Times New Roman', Times, serif;
+      background-color: rgb(22, 82, 117);
+      color: white;
+            margin: 25px;
+            padding: 25px;
+            font-style: italic;
+            align-items: flex-end;
+   }
+
+   .messagefor
+   {
+     display: block;
+      font-family:Georgia, 'Times New Roman', Times, serif;
+      background-color:  rgba(22, 82, 117, 0.8);
+      color: white;
+            margin: 25px;
+            padding: 25px;
+            font-style: italic;
+            align-items: flex-end;
+   }
+
+   .textarea{
+    display: flex;
+     padding:10px;
+    border:3px solid  #0C8EC2;
+    border-radius: 6px;
+     transition: border-color 0.5s ease-in-out;
+      display:flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+   }
+   .Submit-btn{
+     width: 23%;
+  padding: 12px;
+     border: none;
+     background-color: #0C8EC2;
+  border-radius: 4px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  color:white;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+   }
+
+   input {
+    padding:10px;
+    border:3px solid  #0C8EC2;
+    border-radius: 6px;
+     transition: border-color 0.5s ease-in-out;
+      display:flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+
+   }
+
+   input[type=submit]{
+     width: 29%;
+  padding: 12px;
+     border: none;
+     background-color: #0C8EC2;
+  border-radius: 4px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  color:white;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+}
+   
+
+ 
+
+
+
+/* Login error message */
+#loginError, #contactStatus {
+    font-weight: bold;
+    min-height: 1.2em;
+}
+#loginError { color: #FFD0D0; }
+
+/* Footer */
+footer { text-align: center; }
+
+
+/* RESPONSIVE: keyboard/touch access to the Login menu */
+.dropdown:focus-within .dropdown-content {
+    display: block;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+input,
+.textarea {
+    max-width: 100%;
+}
+
+/* RESPONSIVE: tablets and phones */
+@media screen and (max-width: 800px) {
+    .NavBar {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .NavBar a,
+    .dropbtn {
+        font-size: 18px;
+    }
+
+    .EMM {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .MOTTO {
+        font-size: 36px;
+        padding: 20px 12px;
+    }
+
+    .jessie {
+        float: none;
+        display: block;
+        margin: 10px auto;
+        padding-right: 0;
+    }
+
+    table,
+    tr {
+        font-size: 16px;
+    }
+
+    .register {
+        font-size: 22px;
+    }
+
+    .Submit-btn,
+    input[type=submit] {
+        width: 100%;
+    }
+
+    div.messageform,
+    .messagefor {
+        margin: 12px;
+        padding: 14px;
+    }
+
+    input,
+    textarea {
+        width: 100%;
+    }
+}

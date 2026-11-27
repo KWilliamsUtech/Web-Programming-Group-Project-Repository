@@ -1,0 +1,14 @@
+Teacher Login
+
+Username: C.RoseLAt1APS
+Email: C.Rose@AlphaPrimary.edu.jm
+Password:  iamLAt1@APS
+
+Administrator Login
+
+Username: Admin3@APS
+Email: J.Doe@adminAlphaPrimary.edu.jm
+Password: Th3Adm!n3*456
+
+NOTE:
+The login buttons already open the Teacher Dashboard (teacher) and the Ledger (administrator).

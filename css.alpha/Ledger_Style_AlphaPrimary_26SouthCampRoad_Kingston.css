@@ -1,0 +1,279 @@
+/* CIT2011-GROUP PROJECT
+TEAM 2 - Alpha Primary School, 26 South Camp Road, Kingston
+Team Members
+Ludlow Thompson,IDNo.1906830, Tutorial Time:Mon@6pmto8pm
+Nagdea Hyde,IDNo.2302824, Tutorial Time:Mon@6pmto8pm
+Kristoff Williams,IDNo.2205755, Tutorial Time:Mon@6pmto8pm
+Joseph Rochester,IDNo.2206465, Tutorial Time:Mon@6pmto8pm
+*/
+/* CIT2011-GROUP PROJECT - TEAM 2
+Ledger styles. Load AFTER Style_AlphaPrimary_26SouthCampRoad_Kingston.css.
+Uses the team colours: #0C8EC2 (blue) and rgb(22, 82, 117) (dark blue), Georgia font. */
+
+.ledger-page {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    padding: 0 15px 20px;
+}
+
+/* Summary boxes: Flexbox */
+.summary-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 20px 10px;
+}
+
+.summary-box {
+    flex: 1 1 200px;
+    background-color: #0C8EC2;
+    color: white;
+    padding: 18px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.summary-box strong {
+    font-size: 1.6rem;
+}
+
+/* Section text: undo the site's large p margins inside the ledger */
+.ledger-page section > p {
+    margin: 8px 10px;
+    padding: 0;
+}
+
+/* Form fields: undo the site's global input rules (display:flex, 3px border) */
+.field {
+    margin: 0 10px 14px;
+}
+
+.field label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.ledger-page input[type="search"],
+.ledger-page input[type="number"],
+.ledger-page input[type="date"],
+.ledger-page select {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #0C8EC2;
+    border-radius: 6px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 1rem;
+    background: white;
+    color: #222;
+}
+
+.ledger-page input:focus,
+.ledger-page select:focus,
+.action-btn:focus-visible {
+    outline: 3px solid #165275;
+    outline-offset: 2px;
+}
+
+/* Filter bar: Grid */
+.filter-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    margin-top: 10px;
+}
+
+/* Buttons */
+.action-btn {
+    margin: 8px 10px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 4px;
+    background-color: #0C8EC2;
+    color: white;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.action-btn:hover:not(:disabled) {
+    background-color: rgb(22, 82, 117);
+}
+
+.action-btn:disabled {
+    background-color: #9db8c6;
+    cursor: not-allowed;
+}
+
+/* Tables: the site sets table/tr to 25px, so reset it here */
+.table-wrap {
+    overflow-x: auto;
+    margin: 10px;
+}
+
+.ledger-table,
+.ledger-table tr,
+#statementArea table,
+#statementArea tr {
+    font-size: 15px;
+}
+
+.ledger-table,
+#statementArea table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.ledger-table {
+    min-width: 720px;
+}
+
+.ledger-table th,
+#statementArea th {
+    background-color: #0C8EC2;
+    color: white;
+    text-align: left;
+    padding: 12px 10px;
+    white-space: nowrap;
+}
+
+.ledger-table td,
+#statementArea td {
+    padding: 11px 10px;
+    border-bottom: 1px solid lightblue;
+}
+
+.ledger-table tbody tr:hover td {
+    background-color: aliceblue;
+}
+
+.amount {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.empty-row td {
+    text-align: center;
+    padding: 24px;
+    font-style: italic;
+}
+
+/* Status badges: label text plus colour */
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.badge-paid {
+    background: #DDF5EA;
+    color: #1E7B52;
+}
+
+.badge-pending {
+    background: #FFF1D6;
+    color: #8A5A00;
+}
+
+.badge-outstanding {
+    background: #FDE3E3;
+    color: #A33333;
+}
+
+/* Payment + statement side by side, stacking on small screens */
+.two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 10px;
+    align-items: start;
+}
+
+/* Payment form sits inside the site's .messagefor dark-blue panel */
+#payment {
+    margin: 10px;
+}
+
+#payment h2 {
+    margin: 0 0 15px;
+}
+
+.form-message {
+    margin: 10px;
+    padding: 0;
+    min-height: 1.2em;
+    font-weight: bold;
+}
+
+#payment .form-message.error {
+    color: #FFD0D0;
+}
+
+#payment .form-message.success {
+    color: #C9F5DC;
+}
+
+/* Statement */
+#statementArea p {
+    margin: 6px 10px;
+    padding: 0;
+}
+
+#statementArea h3 {
+    margin: 12px 10px 6px;
+    color: rgb(22, 82, 117);
+}
+
+#statementArea table {
+    margin: 12px 0;
+}
+
+.statement-total {
+    font-weight: bold;
+}
+
+/* Small screens: let the site's wide NavBar wrap */
+@media screen and (max-width: 700px) {
+    .NavBar {
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .NavBar a,
+    .dropbtn {
+        font-size: 18px;
+    }
+
+    .summary-box strong {
+        font-size: 1.3rem;
+    }
+}
+
+/* Print: hide site chrome and controls, print only the chosen section */
+@media print {
+    .no-print,
+    .NavBar,
+    .Topbar,
+    footer {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+    }
+
+    body.print-only .print-target:not(.printing) {
+        display: none !important;
+    }
+
+    .two-col {
+        display: block;
+    }
+
+    .badge {
+        border: 1px solid #555;
+    }
+}

@@ -1,0 +1,363 @@
+/* Root Variables To Give A Consistent Look And Feel */
+:root {
+    /* Main Brand Colors */
+    --primary-blue: #1a72b8;
+    --blue-dark: #11528a;    /* Darker shade for hover states */
+    --white: #ffffff;
+    
+    /* Background & Text */
+    --bg-light: #f4f9f9;         
+    --text-dark: #333333;
+    --text-muted: #666666;
+    --border-color: #eeeeee;
+    
+    /* Status Colors */
+    --success-green: #28a745;
+    --success-bg: #d4edda;
+    --warning-orange: #ffc107;
+    --warning-text: #856404;
+    --warning-bg: #fff3cd;
+    --danger-red: #dc3545;
+    --danger-bg: #f8d7da;
+}
+
+body {
+    background-color: var(--bg-light);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-dark);
+    margin: 0;
+    padding: 0;
+}
+
+h2 {
+    color: var(--primary-blue);
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+
+h3 {
+    color: var(--primary-blue);
+    margin-top: 20px;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+/* Header Styles */
+.admin-header {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    height: 70px;
+    border-bottom: 4px solid var(--white);
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+.logo span {
+    color: var(--white);
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.btn-logout {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid var(--white);
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-logout:hover {
+    background: var(--white);
+    color: var(--primary-blue);
+}
+
+/* Layout Styles */
+.dashboard-container {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    min-height: calc(100vh - 70px);
+}
+
+.sidebar {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    padding-top: 20px;
+}
+
+.sidebar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-item {
+    padding: 15px 25px;
+    cursor: pointer;
+    border-left: 4px solid transparent;
+    transition: 0.2s;
+}
+
+.nav-item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav-item.active {
+    background-color: var(--white);
+    border-left: 4px solid var(--primary-blue);
+    color: var(--primary-blue);
+    font-weight: bold;
+}
+
+.main-content {
+    padding: 30px;
+    overflow-y: auto;
+}
+
+.content-section {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px;
+}
+
+/* Footer Styles */
+footer {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    text-align: center;
+    padding: 15px 0;
+    width: 100%;
+    border-top: 4px solid var(--white); /* Matches the header styling */
+}
+
+footer p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* Form Styles */
+.form-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.form-group {
+    flex: 1;
+    min-width: 200px;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 10px;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: var(--turquoise-dark);
+}
+
+/* Attributes for input fields and select dropdowns */
+input[type="text"], 
+input[type="number"], 
+select {
+    padding: 10px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    background-color: var(--white);
+    color: var(--text-dark);
+}
+
+input[type="text"]:focus, 
+input[type="number"]:focus, 
+select:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 5px rgba(26, 114, 184, 0.3);
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    border: none;
+    padding: 12px 25px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    margin-top: 10px;
+    transition: 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: var(--blue-dark);
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: var(--white);
+    border: none;
+    padding: 12px 25px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+    margin-left: 10px;
+}
+
+/* Styles for the Advanced Ledger link banner */
+.ledger-link-banner {
+    background-color: var(--bg-light);
+    padding: 15px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    border-left: 4px solid var(--primary-blue);
+}
+
+.ledger-link-banner p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+}
+
+.ledger-link-banner a {
+    color: var(--primary-blue);
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.ledger-link-banner a:hover {
+    color: var(--blue-dark);
+}
+
+/* Divider */
+.divider {
+    margin: 30px 0;
+    border: 0;
+    border-top: 1px solid var(--border-color);
+}
+
+/* Tables */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.data-table th, .data-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.data-table th {
+    background-color: #f8f9fa;
+    color: var(--blue-dark);
+    font-weight: bold;
+}
+
+.data-table tbody tr:hover {
+    background-color: #e6f7f7;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto; /* Adds horizontal scrollbar if the table is too wide */
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Status Badges */
+.badge {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    display: inline-block;
+}
+
+.status-paid {
+    background-color: var(--success-bg);
+    color: var(--success-green);
+    border: 1px solid var(--success-green);
+}
+
+.status-pending {
+    background-color: var(--warning-bg);
+    color: var(--warning-text);
+    border: 1px solid var(--warning-orange);
+}
+
+.status-outstanding {
+    background-color: var(--danger-bg);
+    color: var(--danger-red);
+    border: 1px solid var(--danger-red);
+}
+
+/* Action Buttons */
+.btn-edit, .btn-delete {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    margin-right: 5px;
+    color: var(--white);
+}
+.btn-edit { background-color: var(--primary-blue); }
+.btn-edit:hover { background-color: var(--blue-dark); }
+.btn-delete { background-color: var(--danger-red); }
+
+/* Hides anything that should not be shown at the given time */
+.hidden {
+    display: none;
+}
+
+/* Ensures responsive design with different devices */
+@media (max-width: 768px) {
+    .dashboard-container {
+        grid-template-columns: 1fr;
+    }
+    .sidebar ul {
+        display: flex;
+        overflow-x: auto;
+    }
+    .nav-item {
+        white-space: nowrap;
+        border-left: none;
+        border-bottom: 4px solid transparent;
+    }
+    .nav-item.active {
+        border-left: none;
+        border-bottom: 4px solid var(--accent-gold);
+    }
+    .form-row {
+        flex-direction: column;
+        gap: 10px;
+    }
+}

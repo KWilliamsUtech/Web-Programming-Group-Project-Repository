@@ -1,0 +1,223 @@
+<!--CIT2011-GROUP PROJECT
+TEAM 2
+Team Members
+Ludlow Thompson,IDNo.1906830, Tutorial Time:Mon@6pmto8pm
+Nagdea Hyde,IDNo.2302824, Tutorial Time:Mon@6pmto8pm
+Kristoff Williams,IDNo.2205755, Tutorial Time:Mon@6pmto8pm
+Joseph Rochester,IDNo.2206465, Tutorial Time:Mon@6pmto8pm
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" type="text/css" href="css.alpha/admin.css">
+</head>
+<body>
+
+    <!-- Top Bar Navigation -->
+    <header class="admin-header">
+        <div class="logo">Alpha Primary Portal <span>| Admin</span></div>
+        <div class="user-info">
+            <span>System Administrator</span>
+            <button id="logout-btn" class="btn-logout" onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <nav>
+                <ul>
+                    <!-- Class selectors used to show active state -->
+                    <li class="nav-item active" id="nav-registry" onclick="switchTab('registry')">Student Registry</li>
+                    <li class="nav-item" id="nav-academic" onclick="switchTab('academic')">Academic Matrix</li>
+                    <li class="nav-item" id="nav-financial" onclick="switchTab('financial')">Financial Ledger</li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Selection 1: STUDENT REGISTRY -->
+            <section id="section-registry" class="content-section">
+                <h2>Student Registry</h2>
+                <p class="subtitle">Register fresh student accounts, update profiles, and classify enrollment cohorts.</p>
+                
+                <!-- Student Registration Form -->
+                <form id="student-form" onsubmit="handleStudentSubmit(event)">
+                    <input type="hidden" id="edit-student-id" value="">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="student-fname">First Name</label>
+                            <input type="text" id="student-fname" required placeholder="e.g. John">
+                        </div>
+                        <div class="form-group">
+                            <label for="student-lname">Last Name</label>
+                            <input type="text" id="student-lname" required placeholder="e.g. Doe">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="student-cohort">Enrollment Cohort</label>
+                            <select id="student-cohort" required>
+                                <option value="2026-1">2026 Semester 1</option>
+                                <option value="2026-2">2026 Semester 2</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="student-status">Account Status</label>
+                            <select id="student-status" required>
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary" id="btn-save-student">Register Student</button>
+                    <button type="button" class="btn-secondary hidden" onclick="resetStudentForm()" id="btn-cancel-student">Cancel Edit</button>  
+                  </form>
+
+                <hr class="divider">
+
+                <!-- Data Grid For Registered Students -->
+                <h3>Registered Students</h3>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Full Name</th>
+                                <th>Cohort</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="registry-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Section B: Academic Matrix -->
+            <section id="section-academic" class="content-section hidden">
+                <h2>Academic Matrix</h2>
+                <p class="subtitle">Upload, store, manage standardized student grades across current subjects.</p>
+
+                <form id="grade-form" onsubmit="handleGradeSubmit(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="grade-student">Select Student</label>
+                            <select id="grade-student" required>
+                                <option value="">Choose Student</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="grade-subject">Subject</label>
+                            <select id="grade-subject" required>
+                                <option value="Mathematics">Mathematics</option>
+                                <option value="Language Arts">Language Arts</option>
+                                <option value="Communication Studies">Communication Studies</option>
+                                <option value="Social Studies">Social Studies</option>
+                                <option value="Science">Science</option>
+                                <option value="Physical Education">Physical Education</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="grade-score">Score (0-100)</label>
+                            <input type="number" id="grade-score" min="0" max="100" required placeholder="e.g. 85">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">Upload Grade</button>
+                </form>
+
+                <hr class="divider">
+
+                <h3>Stored Grades</h3>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Student Name</th>
+                                <th>Subject</th>
+                                <th>Score</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="academic-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Section C: Financial Ledger -->
+            <section id="section-financial" class="content-section hidden">
+                <h2>Financial Ledger Module</h2>
+                <p class="subtitle">Track active transactions and manage real-time account status balances.</p>
+
+                <!-- Links to the standalone Advanced Ledger -->
+                <div class="ledger-link-banner">
+                    <p>
+                        <strong>Looking for the full accounting suite?</strong> 
+                        <a href="Ledger_AlphaPrimary_26SouthCampRoad_Kingston.html">Open the Advanced Financial Ledger Module</a>
+                    </p>
+                </div>
+
+                <form id="finance-form" onsubmit="handleFinanceSubmit(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fin-student">Select Student</label>
+                            <select id="fin-student" required>
+                                <option value="">Choose Student</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="fin-amount">Tuition Amount (JMD)</label>
+                            <input type="number" id="fin-amount" min="0" step="0.01" required placeholder="e.g. 50000">
+                        </div>
+                        <div class="form-group">
+                            <label for="fin-status">Account Status</label>
+                            <select id="fin-status" required>
+                                <option value="Paid">Paid</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Outstanding">Outstanding</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">Update Ledger</button>
+                </form>
+
+                <hr class="divider">
+
+                <h3>Financial Records</h3>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Student Name</th>
+                                <th>Tuition Owed</th>
+                                <th>Amount Paid</th>
+                                <th>Balance</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="financial-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Alpha Primary School. All rights reserved.</p>
+    </footer>
+
+    <script src="js.alpha/admin.js"></script>
+</body>
+</html>

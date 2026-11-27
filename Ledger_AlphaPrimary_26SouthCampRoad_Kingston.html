@@ -1,0 +1,160 @@
+<!-- CIT2011-GROUP PROJECT
+TEAM 2
+Team Members
+Ludlow Thompson,IDNo.1906830, Tutorial Time:Mon@6pmto8pm
+Nagdea Hyde,IDNo.2302824, Tutorial Time:Mon@6pmto8pm
+Kristoff Williams,IDNo.2205755, Tutorial Time:Mon@6pmto8pm
+Joseph Rochester,IDNo.2206465, Tutorial Time:Mon@6pmto8pm
+Module: Financial Ledger (Student 5)
+-->
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>ALPHA PRIMARY SCHOOL PORTAL - FINANCIAL LEDGER</title>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+        <link rel="icon" type="image/png" href="Assets_AlphaPrimary_26SouthCampRoad_Kingston/Logo209px.webp">
+
+        <!-- css links: team stylesheet first, then ledger additions -->
+        <link href="css.alpha/Style_AlphaPrimary_26SouthCampRoad_Kingston.css" rel="stylesheet" type="text/css">
+        <link href="css.alpha/Ledger_Style_AlphaPrimary_26SouthCampRoad_Kingston.css" rel="stylesheet" type="text/css">
+        <script src="js.alpha/Authentication_Common.js" defer></script>
+        <script src="js.alpha/Ledger_AlphaPrimary_26SouthCampRoad_Kingston.js" defer></script>
+    </head>
+    <body>
+
+        <header class="Topbar no-print" id="div1">
+            <h1>Alpha Primary School Database</h1>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="NavBar no-print">
+            <a href="Index_AlphaPrimary_26SouthCampRoad_Kingston.html">Home</a>
+            <a href="About_AlphaPrimary_26SouthCampRoad_Kingston.html">About Us</a>
+            <a href="Contact_AlphaPrimary_26SouthCampRoad_Kingston.html">Contact Us</a>
+            <div class="dropdown">
+                <button class="dropbtn">Login</button>
+                <div class="dropdown-content">
+                    <a href="ADMIN_AlphaPrimary_26SouthCampRoad_Kingston.html">Adminstrator</a>
+                    <a href="TEACHER_AlphaPrimary_26SouthCampRoad_Kingston.html">Teacher</a>
+                </div>
+            </div>
+            <a href="#" id="logoutLink">Log out</a>
+        </nav>
+
+        <main class="ledger-page">
+
+            <h1 class="Admin no-print">FINANCIAL LEDGER</h1>
+
+            <!-- SUMMARY (filled by ledger js) -->
+            <section class="summary-row no-print" id="summary" aria-label="Financial summary">
+                <div class="summary-box"><span>Total Tuition</span><strong id="totalBilled">-</strong></div>
+                <div class="summary-box"><span>Total Collected</span><strong id="totalCollected">-</strong></div>
+                <div class="summary-box"><span>Balance Owing</span><strong id="totalBalance">-</strong></div>
+            </section>
+
+            <!-- SEARCH + LEDGER TABLE -->
+            <section class="print-target" id="search">
+                <h2>Student Accounts</h2>
+                <p id="resultCount">Search by name or ID, or filter by class and status.</p>
+
+                <div class="filter-bar no-print">
+                    <div class="field">
+                        <label for="searchInput">Search</label>
+                        <input type="search" id="searchInput" placeholder="Name or student ID" maxlength="40">
+                    </div>
+                    <div class="field">
+                        <label for="classFilter">Class</label>
+                        <select id="classFilter">
+                            <option value="">All classes</option>
+                            <option value="Grade 4">Grade 4</option>
+                            <option value="Grade 5">Grade 5</option>
+                            <option value="Grade 6">Grade 6</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="statusFilter">Status</label>
+                        <select id="statusFilter">
+                            <option value="">All statuses</option>
+                            <option value="Paid">Paid</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Outstanding">Outstanding</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="sortSelect">Sort by</label>
+                        <select id="sortSelect">
+                            <option value="name">Name</option>
+                            <option value="balance">Highest balance</option>
+                            <option value="id">Student ID</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table class="ledger-table">
+                        <thead>
+                            <tr>
+                                <th>Student ID</th><th>Name</th><th>Class</th><th>Tuition</th>
+                                <th>Paid</th><th>Balance</th><th>Due</th><th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ledgerBody"></tbody>
+                    </table>
+                </div>
+
+                <button type="button" id="printLedgerBtn" class="action-btn no-print">Print Ledger</button>
+            </section>
+
+            <div class="two-col">
+
+                <!-- RECORD PAYMENT -->
+                <section class="messagefor no-print" id="payment">
+                    <h2>Record Payment</h2>
+                    <div class="field">
+                        <label for="payStudent">Student</label>
+                        <select id="payStudent"></select>
+                    </div>
+                    <div class="field">
+                        <label for="payAmount">Amount (JMD)</label>
+                        <input type="number" id="payAmount" min="1" step="0.01" placeholder="e.g. 10000">
+                    </div>
+                    <div class="field">
+                        <label for="payMethod">Payment method</label>
+                        <select id="payMethod">
+                            <option value="">Choose a method</option>
+                            <option value="Cash">Cash</option>
+                            <option value="Bank transfer">Bank transfer</option>
+                            <option value="Card">Card</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="payDate">Payment date</label>
+                        <input type="date" id="payDate">
+                    </div>
+                    <button type="button" id="savePaymentBtn" class="action-btn">Save Payment</button>
+                    <p id="paymentMessage" class="form-message" role="status" aria-live="polite"></p>
+                </section>
+
+                <!-- STATEMENT -->
+                <section class="print-target" id="statement">
+                    <h2>Account Statement</h2>
+                    <div class="field no-print">
+                        <label for="statementStudent">Select Student</label>
+                        <select id="statementStudent"></select>
+                    </div>
+                    <div id="statementArea">
+                        <p>Choose a student to see their statement.</p>
+                    </div>
+                    <button type="button" id="printStatementBtn" class="action-btn no-print" disabled>Print Statement</button>
+                </section>
+
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy;2026 Alpha Primary School. All rights reserved.</p>
+        </footer>
+    </body>
+</html>
