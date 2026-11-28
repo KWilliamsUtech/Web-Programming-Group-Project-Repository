@@ -56,7 +56,7 @@ function requireRole(allowedRoles) {
 
 function logout() {
     sessionStorage.removeItem(SESSION_KEY);
-    window.location.href = "Index" + PAGE_SUFFIX;
+    window.location.href = "index.html";
 }
 
 // Wire up a login form for one role
