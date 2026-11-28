@@ -398,7 +398,7 @@ function logout() {
         sessionStorage.removeItem('currentUser');
         
         // Redirects to the admin login page
-        window.location.href = "Index_AlphaPrimary_26SouthCampRoad_Kingston.html";
+        window.location.href = "index.html";
     }
 }
 
