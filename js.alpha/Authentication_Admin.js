@@ -8,6 +8,6 @@ Joseph Rochester,IDNo.2206465, Tutorial Time:Mon@6pmto8pm
 */
 
 // Admin login. Change ADMIN_HOME to the System Administrator Dashboard file once it exists.
-const ADMIN_HOME = "admin.html";
+const ADMIN_HOME = "admin_AlphaPrimary_26SouthCampRoad_Kingston.html";
 
 setupLogin("admin", "@adminAlphaPrimary.edu.jm", ADMIN_HOME);
